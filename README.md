@@ -98,9 +98,17 @@ On **Car** → `CarScript`:
 
 If the car feels slow, try raising `drivespeed` or lowering the Rigidbody mass.
 
+## Prerequisites
+
+Before running the demo, make sure the following are set up:
+
+1. **Import the Unity package** — In Unity, go to **Assets → Import Package → Custom Package…** and import `demo-vehicle.unitypackage` from the project root. This brings in the scene assets (terrain, track, checkpoints, UI, and related materials).
+2. **Install Splines** — The track uses Unity Splines. Install **Splines** (`com.unity.splines`, version 2.9.0 or compatible) via **Window → Package Manager** if it is not already in the project. Also import the **Spline Examples** sample from that package (**Package Manager → Splines → Samples → Import**) so `LoftRoadBehaviour` is available for the road mesh.
+
 ## How to run
 
 1. Open the project in Unity 6000.5.9f1 or a compatible Unity 6 editor
-2. Open `Assets/Scenes/SampleScene.unity`
-3. Press **Play**
-4. Drive through checkpoints 1 → 2 → 3 in order
+2. Import `demo-vehicle.unitypackage` and confirm Splines is installed (see **Prerequisites** above)
+3. Open `Assets/FinalScene.unity` (or `Assets/Scenes/SampleScene.unity`)
+4. Press **Play**
+5. Drive through checkpoints 1 → 2 → 3 in order
