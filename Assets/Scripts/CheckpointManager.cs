@@ -7,6 +7,11 @@ public class CheckpointManager : MonoBehaviour
     public Rigidbody car;
     public Transform[] checkpoints;
 
+    public int NextCheckpoint => nextCheckpointOrder;
+    public int TotalCheckpoints => checkpoints.Length;
+    public bool IsRaceComplete { get; private set; }
+    public int CheckpointsPassed { get; private set; }
+
     int nextCheckpointOrder = 1;
     Vector3 lastPosition;
     Quaternion lastRotation;
@@ -35,14 +40,22 @@ public class CheckpointManager : MonoBehaviour
 
     public void TryPassCheckpoint(Checkpoint checkpoint)
     {
+        if (IsRaceComplete)
+            return;
+
         if (checkpoint.Order != nextCheckpointOrder)
             return;
 
-        SaveCheckpoint(checkpoint.transform.position, checkpoint.transform.rotation);
-        nextCheckpointOrder++;
+        SaveCheckpoint(car.position, car.rotation);
+        CheckpointsPassed++;
 
-        if (nextCheckpointOrder > checkpoints.Length)
-            nextCheckpointOrder = checkpoints.Length + 1;
+        if (checkpoint.Order == checkpoints.Length)
+        {
+            IsRaceComplete = true;
+            return;
+        }
+
+        nextCheckpointOrder = checkpoint.Order + 1;
     }
 
     public void ResetToLastCheckpoint()
@@ -51,6 +64,7 @@ public class CheckpointManager : MonoBehaviour
         car.angularVelocity = Vector3.zero;
         car.position = lastPosition;
         car.rotation = lastRotation;
+        Physics.SyncTransforms();
     }
 
     void SaveCheckpoint(Vector3 position, Quaternion rotation)
