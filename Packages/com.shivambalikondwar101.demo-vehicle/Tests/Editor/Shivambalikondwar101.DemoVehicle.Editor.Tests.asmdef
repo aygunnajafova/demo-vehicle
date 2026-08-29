@@ -1,0 +1,14 @@
+{
+    "name": "Shivambalikondwar101.DemoVehicle.Editor.Tests",
+    "references": [
+        "Shivambalikondwar101.DemoVehicle.Editor",
+        "Shivambalikondwar101.DemoVehicle"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}

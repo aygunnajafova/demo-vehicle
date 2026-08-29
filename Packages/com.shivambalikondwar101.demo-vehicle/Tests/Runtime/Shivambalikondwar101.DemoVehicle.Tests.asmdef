@@ -1,0 +1,11 @@
+{
+    "name": "Shivambalikondwar101.DemoVehicle.Tests",
+    "references": [
+        "Shivambalikondwar101.DemoVehicle"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": []
+}

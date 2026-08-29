@@ -1,0 +1,10 @@
+{
+    "name": "Shivambalikondwar101.DemoVehicle.Editor",
+    "references": [
+      "Shivambalikondwar101.DemoVehicle"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": []
+}
