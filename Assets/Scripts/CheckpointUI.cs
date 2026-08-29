@@ -11,6 +11,12 @@ public class CheckpointUI : MonoBehaviour
         if (mgr == null || statusText == null)
             return;
 
+        if (mgr.ShowWrongCheckpoint)
+        {
+            statusText.text = "Wrong checkpoint";
+            return;
+        }
+
         if (mgr.IsRaceComplete)
         {
             statusText.text = "All checkpoints passed";

@@ -11,6 +11,7 @@ public class CheckpointManager : MonoBehaviour
     public int TotalCheckpoints => checkpoints.Length;
     public bool IsRaceComplete { get; private set; }
     public int CheckpointsPassed { get; private set; }
+    public bool ShowWrongCheckpoint { get; private set; }
 
     int nextCheckpointOrder = 1;
     Vector3 lastPosition;
@@ -44,7 +45,12 @@ public class CheckpointManager : MonoBehaviour
             return;
 
         if (checkpoint.Order != nextCheckpointOrder)
+        {
+            ShowWrongCheckpoint = true;
             return;
+        }
+
+        ShowWrongCheckpoint = false;
 
         SaveCheckpoint(car.position, car.rotation);
         CheckpointsPassed++;
