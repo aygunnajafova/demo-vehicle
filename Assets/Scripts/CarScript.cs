@@ -6,14 +6,26 @@ public class CarScript : MonoBehaviour
 {
     public Rigidbody rigid;
     public WheelCollider wheel1, wheel2, wheel3, wheel4;
+    public TouchDriveControls touchControls;
     public float drivespeed, steerspeed;
     public float brakepower = 1500f;
     float horizontalInput, verticalInput;
 
     void Update()
     {
-        horizontalInput = Input.GetAxis("Horizontal");
-        verticalInput = Input.GetAxis("Vertical");
+        if (touchControls != null && touchControls.HasInput)
+        {
+            horizontalInput = touchControls.Horizontal;
+            verticalInput = touchControls.Vertical;
+        }
+        else
+        {
+            horizontalInput = Input.GetAxis("Horizontal");
+            verticalInput = Input.GetAxis("Vertical");
+        }
+
+        if (Input.GetKeyDown(KeyCode.R) && CheckpointManager.Instance != null)
+            CheckpointManager.Instance.ResetToLastCheckpoint();
     }
 
     void FixedUpdate()
