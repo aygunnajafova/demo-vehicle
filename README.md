@@ -1,5 +1,7 @@
 # Car Demo
 
+![Demo](demo_gif.gif)
+
 Unity 6 driving demo with wheel-based physics, ordered checkpoints, reset-to-last-checkpoint, and on-screen progress UI.
 
 **Unity version:** 6000.5.9f1
