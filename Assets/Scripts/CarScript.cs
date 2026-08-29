@@ -28,8 +28,8 @@ public class CarScript : MonoBehaviour
 
     void ApplyDrive(float motor, float brake)
     {
-        wheel1.motorTorque = motor;
-        wheel2.motorTorque = motor;
+        wheel1.motorTorque = 0f;
+        wheel2.motorTorque = 0f;
         wheel3.motorTorque = motor;
         wheel4.motorTorque = motor;
 
